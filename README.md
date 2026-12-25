@@ -28,13 +28,13 @@ aside in falling ones, with low turnover so fees and slippage stay small.
   symbols with a positive 18-bar return; held names outside that set are
   sold only when their own 18-bar return is below -2%, and wanted names
   are topped up toward 18% of equity when the shortfall exceeds 4% of
-  equity, keeping a 1% cash buffer and respecting the weight cap.
+  equity, keeping a 6% cash buffer and respecting the weight cap.
   Re-entry after a risk-off period happens through this same rebalance
   once the mean return recovers to -1.5% or better.
 - Trailing stop: after 8 tradable bars, any position whose close falls
   more than 5.5% below its peak close since it was held is sold in full.
   Stop sells take priority and are the only orders that bar.
-- Min-trades guard: on tradable bars 36, 48, and 60, if filled plus
+- Min-trades guard: on tradable bars 36, 48, 60, and 64, if filled plus
   pending trades are still below 10, it buys $120 of up to three symbols
   not already held (SOL, WETH, RAY, JITOSOL preferred), so the 8-trade
   guardrail stays reachable even through a long risk-off spell.

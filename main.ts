@@ -31,10 +31,10 @@ const RISK_OFF_MEAN = -0.015; // mean 18-bar return below this: all cash
 const SELL_RETURN = -0.02; // held non-want name sold only below this return
 const TARGET_PCT = 18n; // percent of equity per wanted name
 const TOP_UP_GAP_PCT = 4n; // top up only when shortfall exceeds this percent
-const CASH_BUFFER_PCT = 1n; // percent of equity kept back on top-ups
+const CASH_BUFFER_PCT = 6n; // percent of equity kept back on top-ups
 const TRAIL_NUM = 945n; // sell when close < peak * 945 / 1000 (5.5% trail)
 const TRAIL_DEN = 1000n;
-const GUARD_BARS: ReadonlySet<number> = new Set([36, 48, 60]);
+const GUARD_BARS: ReadonlySet<number> = new Set([36, 48, 60, 64]);
 const GUARD_MIN_COUNT = 10;
 const GUARD_BUY_USD = 120n;
 const GUARD_PREFERENCE: readonly string[] = ['SOL', 'WETH', 'RAY', 'JITOSOL'];
@@ -268,9 +268,11 @@ function trailingStopOrders(tradableIndex: number): Order[] {
 }
 
 /**
- * Min-trades guard: on bars 36/48/60, if filled plus pending trades are
+ * Min-trades guard: on bars 36/48/60/64, if filled plus pending trades are
  * still under 10, buy $120 of up to three names not already held. This is
- * what keeps the 8-trade guardrail reachable through a long risk-off spell.
+ * what keeps the 8-trade guardrail reachable through a long risk-off spell;
+ * the bar-64 check is the last one that still leaves room to clear 8 trades
+ * before a 72-bar final ends.
  */
 function guardOrders(tradableIndex: number): Order[] {
   if (!GUARD_BARS.has(tradableIndex)) return [];
